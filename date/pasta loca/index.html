@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vamos sair?</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .top-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      margin-top: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    h1 {
+      color: #333;
+      font-size: 2.5rem;
+      margin: 20px 0;
+    }
+
+    .buttons {
+      position: relative;
+      width: 300px;
+      height: 60px;
+      margin: auto;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: left 0.3s ease, top 0.3s ease;
+      position: absolute;
+      top: 0;
+    }
+
+    #yesBtn {
+      background-color: #4caf50;
+      color: white;
+      left: 0;
+      position: absolute;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+      left: 180px;
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 30px;
+      font-size: 1.5rem;
+      color: #222;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      color: #e91e63;
+      user-select: none;
+      animation: floatUp 2s ease forwards;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.5);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Você quer sair comigo? </h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Sim</button>
+    <button id="noBtn">Não</button>
+  </div>
+
+  <div class="hidden-message" id="responseMsg">
+    Você não vai se arrepender, minha japinha 
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const responseMsg = document.getElementById('responseMsg');
+    const buttonsDiv = document.querySelector('.buttons');
+
+    yesBtn.addEventListener('click', () => {
+      responseMsg.style.display = 'block';
+      createHearts(20);
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+      const maxX = buttonsDiv.clientWidth - noBtn.offsetWidth;
+      const maxY = buttonsDiv.clientHeight - noBtn.offsetHeight;
+
+      const x = Math.floor(Math.random() * maxX);
+      const y = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    function createHearts(amount) {
+      for (let i = 0; i < amount; i++) {
+        const heart = document.createElement('span');
+        heart.classList.add('heart');
+        heart.textContent = '❤️';
+
+        heart.style.left = (window.innerWidth / 2 + (Math.random() * 100 - 50)) + 'px';
+        heart.style.top = (window.innerHeight / 2 + 20 + (Math.random() * 30 - 15)) + 'px';
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 2000 + i * 100);
+      }
+    }
+  </script>
+
+</body>
+</html>
